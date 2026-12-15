@@ -1,6 +1,6 @@
 # Politique de confidentialité de Menulens
 
-*Dernière mise à jour : 12 novembre 2026*
+*Dernière mise à jour : 15 décembre 2026*
 
 Menulens est une application macOS qui affiche l'état de votre Mac dans la barre des menus. Elle a été conçue pour ne rien collecter.
 
@@ -22,10 +22,6 @@ Pour fonctionner, Menulens lit localement, via les API d'Apple, l'état de la ba
 
 Vos réglages (apparence de l'icône, profils, langue) sont enregistrés sur votre Mac uniquement.
 
-## Liens externes
-
-Le bouton « Faire un don » ouvre la page Buy Me a Coffee du développeur dans votre navigateur. Menulens ne transmet aucune information à ce site. Toute donation est régie par la politique de confidentialité de Buy Me a Coffee.
-
 ## Contact
 
 Pour toute question : [ouvrir un ticket sur GitHub](https://github.com/flynnslegacy/menulens/issues).
@@ -34,7 +30,7 @@ Pour toute question : [ouvrir un ticket sur GitHub](https://github.com/flynnsleg
 
 # Menulens Privacy Policy
 
-*Last updated: November 12, 2026*
+*Last updated: December 15, 2026*
 
 Menulens is a macOS app that shows your Mac's status in the menu bar. It is designed to collect nothing.
 
@@ -50,10 +46,6 @@ Menulens reads the status of the battery, processor, memory, disk, network, soun
 - **Location**: macOS treats Wi-Fi network names as location data. Menulens asks for this access only to show the name of your network and of nearby networks. Your location is never stored, used or sent.
 
 Your settings stay on your Mac.
-
-## External links
-
-The "Make a Donation" button opens the developer's Buy Me a Coffee page in your browser. Menulens sends no information to that site.
 
 ## Contact
 
