@@ -81,7 +81,7 @@ Il existe deux versions, issues du même code :
 | Icônes de macOS | À masquer dans Réglages Système | Masquées ou réaffichées depuis Menulens |
 | VPN | Ceux installés par une app (ProtonVPN, Tailscale…) | Aussi les VPN IKEv2 de Réglages Système |
 
-Ces différences viennent du bac à sable (« sandbox ») imposé par le Mac App Store. Le reste est identique.
+Les deux dernières lignes viennent du bac à sable (« sandbox ») imposé par le Mac App Store. Le reste est identique, à part un bouton de don dans la version GitHub.
 
 ### Compiler la version GitHub
 
