@@ -6,11 +6,15 @@
 
 <p align="center">
   <b>Votre barre des menus, en une seule icône.</b><br>
-  Une app macOS gratuite et open source qui regroupe batterie, Wi-Fi, Bluetooth, VPN, son, réseau, mémoire, CPU et disque dans une seule icône de la barre des menus.
+  Une app macOS open source qui regroupe batterie, Wi-Fi, Bluetooth, VPN, son, réseau, mémoire, CPU et disque dans une seule icône de la barre des menus.
 </p>
 
 <p align="center">
   macOS 14+ · Swift / SwiftUI · aucune dépendance · aucune requête réseau
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/fr/app/id6833845388"><b>Mac App Store, 1,99 €</b></a> · <a href="#installation"><b>Gratuite à compiler soi-même</b></a>
 </p>
 
 ---
@@ -49,7 +53,7 @@ Pages de détail (batterie, CPU, mémoire, réseau) :
 - **Batterie** : niveau, charge, temps restant, source d'alimentation, mode économie d'énergie, capacité maximale, nombre de cycles.
 - **Wi-Fi** : réseau, signal, débit, bande ; liste des réseaux alentour, connexion et déconnexion, activation du Wi-Fi.
 - **Bluetooth** : appareils jumelés, batterie des AirPods (gauche / droite / boîtier) et des souris, claviers et trackpads ; connexion et déconnexion.
-- **VPN** : tous les VPN de Réglages Système, y compris les VPN d'apps (ProtonVPN, Tailscale…) et les VPN IKEv2 intégrés. Connexion et déconnexion en un clic.
+- **VPN** : tous les VPN de Réglages Système, y compris les VPN d'apps (ProtonVPN, Tailscale…) et les VPN IKEv2 intégrés (version GitHub). Connexion et déconnexion en un clic.
 - **Son** : volume, muet, choix de la sortie audio.
 - **Réseau** : débit montant et descendant, graphique de la dernière minute, total depuis le démarrage.
 - **Mémoire**, **CPU** (charge moyenne, cœurs, état thermique, temps depuis le démarrage) et **disque**.
@@ -61,13 +65,25 @@ Pages de détail (batterie, CPU, mémoire, réseau) :
 
 **Le reste**
 - **Moments en direct** : l'icône montre brièvement ce qui vient de se passer (branchement du chargeur, connexion des AirPods, batterie faible, perte du réseau, changement de volume, VPN connecté).
-- **Icônes système** : masquez ou réaffichez les icônes Wi-Fi, Bluetooth, batterie, son et VPN de macOS, directement depuis Menulens.
+- **Icônes système** : masquez ou réaffichez les icônes Wi-Fi, Bluetooth, batterie, son et VPN de macOS, directement depuis Menulens (version GitHub).
 - **Français et anglais** (suit la langue du système ou se règle à la main).
 - Ouverture automatique à la connexion.
 
 ## Installation
 
-Menulens n'est pas distribué en binaire signé : on le compile soi-même (2 minutes).
+Il existe deux versions, issues du même code :
+
+| | [Mac App Store](https://apps.apple.com/fr/app/id6833845388) | GitHub |
+|---|---|---|
+| Prix | 1,99 €, achat unique | Gratuite |
+| Installation | En un clic | À compiler soi-même (2 minutes) |
+| Mises à jour | Par l'App Store | `git pull`, puis recompiler |
+| Icônes de macOS | À masquer dans Réglages Système | Masquées ou réaffichées depuis Menulens |
+| VPN | Ceux installés par une app (ProtonVPN, Tailscale…) | Aussi les VPN IKEv2 de Réglages Système |
+
+Ces différences viennent du bac à sable (« sandbox ») imposé par le Mac App Store. Le reste est identique.
+
+### Compiler la version GitHub
 
 **Prérequis** : macOS 14 ou plus récent, Xcode ou les Command Line Tools (Swift 5.10+).
 
