@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menulens: your Mac menu bar in one icon</title>
+<meta name="description" content="Menulens puts battery, Wi-Fi, Bluetooth, sound, VPN, network, memory, CPU and disk behind one macOS menu bar icon. $1.99 once, no tracking.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://flynnslegacy.github.io/menulens/">
+<link rel="icon" type="image/png" href="screenshots/icon.png">
+<meta property="og:title" content="Menulens: your Mac menu bar in one icon">
+<meta property="og:description" content="Nine readings behind one macOS menu bar icon.">
+<meta property="og:image" content="https://flynnslegacy.github.io/menulens/site/share.jpg">
+<meta property="og:url" content="https://flynnslegacy.github.io/menulens/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --page: #dde3fa; --bar: #eef1fd; --ink: #191547; --soft: #4a4779; --line: #aeb6dd; --act: #191547; --on-act: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #15123b; --bar: #231f55; --ink: #eceeff; --soft: #b4b6e0; --line: #47427f; --act: #eceeff; --on-act: #15123b; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.125rem/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible, input:focus-visible { outline: 3px solid #5b7cff; outline-offset: 3px; border-radius: 6px; }
+h1, h2 { margin: 0; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 7vw, 5.6rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; }
+p { margin: 0; max-width: 34em; }
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+.bar { position: sticky; top: 0; z-index: 1; background: var(--bar); font-size: .95rem; }
+.bar .wrap { display: flex; align-items: center; gap: 1.4rem; min-height: 2.5rem; }
+.bar a { text-decoration: none; padding-block: .4rem; }
+.bar a:hover { text-decoration: underline; }
+.bar b { font-weight: 700; }
+.bar svg { width: 27px; height: 27px; margin-left: auto; flex: none; }
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: center; padding-block: 5rem 6rem; }
+.hero p { margin-top: 1.6rem; font-size: 1.25rem; color: var(--soft); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 2.2rem; }
+.buy { background: var(--act); color: var(--on-act); text-decoration: none; font-weight: 650; padding: .85rem 1.5rem; border-radius: 999px; }
+.hero small { display: block; margin-top: 1.2rem; font-size: .95rem; color: var(--soft); }
+.mark { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
+.track { stroke: var(--line); }
+#center { font: 750 56px ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; letter-spacing: -2px; fill: var(--ink); text-anchor: middle; }
+.dot { fill: var(--line); }
+.dot.on { fill: var(--ink); }
+.try { max-width: 360px; margin: 1.6rem auto 0; display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.2rem; align-items: center; font-size: 1rem; }
+.try input { width: 100%; height: 1.75rem; margin: 0; accent-color: #5b6cf0; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding-block: 4.5rem; }
+.row p { margin-top: 1.2rem; color: var(--soft); }
+.row img { display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+.battery { border-radius: 30px; max-height: 367px; }
+.settings { border-radius: 15px; max-height: 620px; }
+
+.editions { padding-block: 4.5rem 6rem; }
+.scroll { overflow-x: auto; margin-top: 2rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+th, td { text-align: left; vertical-align: top; padding: .9rem 1.5rem .9rem 0; border-top: 1px solid var(--line); }
+thead th, thead td { border: 0; font-size: 1.25rem; }
+tbody th { font-weight: 500; color: var(--soft); width: 30%; }
+.editions p { margin-top: 1.6rem; color: var(--soft); }
+
+footer { background: var(--bar); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; padding-block: 2rem; font-size: .95rem; }
+footer .badge { margin-left: auto; }
+footer img { display: block; }
+
+@media (max-width: 800px) {
+  .hero, .row { grid-template-columns: 1fr; gap: 2.8rem; }
+  .hero { padding-block: 3rem 4rem; }
+  .row, .editions { padding-block: 3rem; }
+  .mark { max-width: 270px; }
+  .buy { font-size: 1rem; padding-inline: 1.2rem; }
+  .bar .wrap { gap: 1rem; }
+  footer .badge { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="178" y2="0">
+      <stop offset="0" stop-color="#17cfb0"/><stop offset=".5" stop-color="#6b8cff"/><stop offset="1" stop-color="#f472bd"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="10 10 180 180">
+      <g fill="none" stroke-width="17" stroke-linecap="round">
+        <path class="track" d="M32.45 139A78 78 0 1 1 167.55 139"/>
+        <path id="ring" stroke="url(#g)" pathLength="100" stroke-dasharray="80 200" d="M32.45 139A78 78 0 1 1 167.55 139"/>
+      </g>
+      <text id="center" x="99" y="119">64</text>
+      <circle class="dot on" cx="55.3" cy="163.9" r="9"/><circle class="dot on" cx="83.8" cy="176.3" r="9"/>
+      <circle class="dot on" cx="116.2" cy="176.3" r="9"/><circle class="dot" cx="144.7" cy="163.9" r="9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <nav class="wrap" aria-label="Main">
+    <b>Menulens</b>
+    <a href="#panel">Features</a>
+    <a href="#editions">Editions</a>
+    <a href="https://github.com/flynnslegacy/menulens">GitHub</a>
+    <svg viewBox="0 0 180 180" aria-hidden="true"><use href="#mark"/></svg>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Your whole menu bar in one icon</h1>
+      <p>Battery, Wi-Fi, Bluetooth, sound, VPN, network, memory, CPU and disk share a single spot, so the space next to the notch is yours again.</p>
+      <div class="get">
+        <a class="buy" href="https://apps.apple.com/us/app/id6833845388">Get it on the Mac App Store, $1.99</a>
+        <a href="https://github.com/flynnslegacy/menulens">Build it free from source</a>
+      </div>
+      <small>One-time purchase. macOS 14 or later, Apple silicon and Intel.</small>
+    </div>
+    <div>
+      <svg class="mark" viewBox="0 0 180 180" role="img" aria-label="The Menulens icon: a ring, a number in the center and four dots"><use href="#mark"/></svg>
+      <div class="try">
+        <label for="wifi">Ring: Wi-Fi</label><input id="wifi" type="range" min="0" max="100" value="80">
+        <label for="battery">Center: battery</label><input id="battery" type="range" min="1" max="100" value="64">
+        <label for="volume">Dots: volume</label><input id="volume" type="range" min="0" max="100" value="75">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap row" id="panel">
+    <div>
+      <h2>Click it for the details</h2>
+      <p>The panel lists all nine readings. Open one to see more: time remaining and cycle count for the battery, nearby networks for Wi-Fi, the charge of your paired headphones, a graph of the last minute for memory.</p>
+    </div>
+    <img class="battery" src="site/battery.jpg" width="758" height="734" alt="Menulens battery page: 46% on battery, 1 h 30 min remaining, 95% maximum capacity, 120 cycles">
+  </section>
+
+  <section class="wrap row">
+    <div>
+      <h2>Choose what it shows</h2>
+      <p>Assign any reading to the ring, the center or the dots. Pick one of 12 color palettes, 3 ring styles and 3 thicknesses, then save the setup as a profile for work or travel.</p>
+      <p>Menulens makes no network requests and collects nothing. Everything is read on your Mac.</p>
+    </div>
+    <img class="settings" src="site/settings.jpg" width="822" height="1358" loading="lazy" alt="Menulens settings: rows to assign readings to the ring, center and dots, color palettes, ring style, thickness and icon size">
+  </section>
+
+  <section class="wrap editions" id="editions">
+    <h2>Two editions</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Edition comparison">
+      <table>
+        <thead><tr><td></td><th scope="col">Mac App Store</th><th scope="col">GitHub</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$1.99, once</td><td>Free, MIT license</td></tr>
+          <tr><th scope="row">Installation</th><td>From the App Store</td><td>You build it yourself</td></tr>
+          <tr><th scope="row">Apple’s own icons</th><td>You hide them in System Settings</td><td>Menulens can hide them for you</td></tr>
+          <tr><th scope="row">VPNs listed</th><td>Those installed by an app</td><td>Also those set up in macOS (IKEv2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Available in English and French.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Made in Paris by David Markowicz</span>
+    <a href="https://github.com/flynnslegacy/menulens/blob/main/docs/privacy.md">Privacy policy (in French)</a>
+    <a href="https://github.com/flynnslegacy/menulens/issues">Support</a>
+    <a class="badge" href="https://macpip.com/apps/menulens?ref=badge">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://macpip.com/badge/menulens.svg?theme=dark">
+        <img src="https://macpip.com/badge/menulens.svg" height="58" alt="Listed on MacPip">
+      </picture>
+    </a>
+    <a href="https://macappindex.com/apps/menulens?ref=badge" target="_blank" title="Menulens on Mac App Index"><img src="https://macappindex.com/apps/menulens/badge.svg?theme=light&height=40" alt="Menulens on Mac App Index" width="160" height="40" /></a>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const draw = () => {
+  $('ring').setAttribute('stroke-dasharray', `${$('wifi').value} 200`);
+  $('ring').style.opacity = $('wifi').value > 0 ? 1 : 0;
+  $('center').textContent = $('battery').value;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', $('volume').value > i * 25));
+};
+document.querySelectorAll('.try input').forEach(i => i.addEventListener('input', draw));
+draw();
+</script>
+</body>
+</html>
