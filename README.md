@@ -163,3 +163,5 @@ Tout est lu localement, sur votre Mac, via les API d'Apple :
 ## Licence
 
 [MIT](LICENSE)
+
+<a href="https://macappindex.com/apps/menulens?ref=badge" target="_blank" title="Menulens on Mac App Index"><img src="https://macappindex.com/apps/menulens/badge.svg?theme=light&height=40" alt="Menulens on Mac App Index" width="160" height="40" /></a>
